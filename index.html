@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -124,7 +123,7 @@ button:disabled {
   justify-content: flex-end;
   align-items: center;
   gap: 28px;
-  min-height: 76px;
+  min-height: 52px;
 }
 
 .navigation a {
@@ -168,19 +167,19 @@ button:disabled {
 /* Introduction */
 
 .intro {
-  padding: 60px 0 56px;
+  padding: 20px 0 24px;
   border-bottom: 1px solid var(--rule);
 }
 
 .intro h1 {
-  margin: 0 0 16px;
+  margin: 0 0 10px;
   color: var(--accent);
-  font: 400 clamp(38px, 5vw, 56px)/1.15 var(--serif);
+  font: 400 clamp(34px, 4vw, 46px)/1.15 var(--serif);
   letter-spacing: -.035em;
 }
 
 .intro p {
-  max-width: 560px;
+  max-width: 800px;
   margin: 0;
   color: var(--muted);
   font-size: clamp(16px, 2vw, 18px);
@@ -188,7 +187,7 @@ button:disabled {
 }
 
 .academic-note {
-  margin-top: 20px;
+  margin-top: 12px;
   color: var(--accent);
   font-size: 12px;
   font-weight: 400;
@@ -201,7 +200,9 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 28px;
-  padding: 20px 0;
+  padding: 12px 0;
+  justify-content: center;
+  flex-wrap: wrap;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -225,7 +226,7 @@ button:disabled {
 /* Project galleries */
 
 .category {
-  padding: 36px 0 42px;
+  padding: 20px 0 26px;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -234,7 +235,7 @@ button:disabled {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 22px;
+  margin-bottom: 14px;
 }
 
 .category-header h2 {
@@ -546,16 +547,16 @@ footer {
   }
 
   .navigation {
-    min-height: 64px;
+    min-height: 48px;
     gap: 22px;
   }
 
   .intro {
-    padding: 36px 0 38px;
+    padding: 16px 0 20px;
   }
 
   .intro h1 {
-    font-size: 39px;
+    font-size: 34px;
   }
 
   .intro p {
@@ -568,11 +569,11 @@ footer {
   }
 
   .category-nav {
-    gap: 23px;
+    gap: 8px 18px;
   }
 
   .category {
-    padding: 28px 0 32px;
+    padding: 18px 0 24px;
   }
 
   .category-header h2 {
@@ -661,9 +662,9 @@ footer {
   </div>
 
   <nav class="category-nav" aria-label="Project categories">
-    <a href="#language-models">Language models</a>
-    <a href="#machine-learning">Machine learning</a>
-    <a href="#text-analytics">Text analytics</a>
+    <a href="#language-models">LLMs &amp; AI</a>
+    <a href="#machine-learning">Machine Learning</a>
+    <a href="#text-analytics">NLP</a>
     <a href="#visualisation">Visualisation</a>
   </nav>
 </header>
