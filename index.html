@@ -729,6 +729,82 @@ footer {
   .category { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 180px; }
   @keyframes rise { from { opacity: 0; translate: 0 24px; } }
 }
+
+
+ /* Compact homepage layout */
+
+.navigation {
+  min-height: 36px;
+}
+
+.intro {
+  padding: 8px 0 20px;
+}
+
+.intro h1 {
+  margin-bottom: 8px;
+  font-size: clamp(34px, 5vw, 52px);
+}
+
+.intro p {
+  max-width: 860px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.intro p.thesis {
+  margin-top: 4px;
+}
+
+.actions {
+  margin-top: 14px;
+  gap: 28px;
+}
+
+.category-nav {
+  padding: 10px 0;
+}
+
+.category {
+  padding: 14px 0 22px;
+}
+
+.category-header {
+  margin-bottom: 10px;
+}
+
+.cover {
+  aspect-ratio: 16 / 9;
+}
+
+.project-info {
+  padding: 10px 1px 0;
+}
+
+.project-type {
+  margin-bottom: 4px;
+}
+ @media (max-width: 600px) {
+  .intro {
+    padding: 12px 0 20px;
+  }
+
+  .intro h1 {
+    font-size: 34px;
+  }
+
+  .intro p {
+    font-size: 16px;
+  }
+
+  .actions {
+    gap: 24px;
+  }
+
+  .cover {
+    aspect-ratio: 4 / 3;
+  }
+}
 </style>
 </head>
 
