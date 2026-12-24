@@ -21,7 +21,6 @@ try {
 <style>
 :root {
   color-scheme: light;
-
   --paper: #ffffff;
   --ink: #22232c;
   --muted: #656575;
@@ -30,18 +29,15 @@ try {
   --lavender: #e5e0f5;
   --rule: #e5e3eb;
   --control: #f3f1f7;
-
   --serif: "Iowan Old Style", Charter, Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI",
     Helvetica, Arial, sans-serif;
-
   --width: 1120px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-
     --paper: #171816;
     --ink: #f2f0e9;
     --muted: #b5b3bf;
@@ -53,7 +49,6 @@ try {
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-
   --paper: #171816;
   --ink: #f2f0e9;
   --muted: #b5b3bf;
@@ -192,6 +187,14 @@ button:disabled {
   line-height: 1.75;
 }
 
+.academic-note {
+  margin-top: 20px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .015em;
+}
+
 /* Category navigation */
 
 .category-nav {
@@ -287,7 +290,7 @@ button:disabled {
   text-align: left;
 }
 
-/* Unified illustration system */
+/* Illustrations */
 
 .cover {
   display: grid;
@@ -375,7 +378,7 @@ button:disabled {
   transform: translate(2px, -2px);
 }
 
-/* Minimal gallery progress */
+/* Gallery progress */
 
 .gallery-progress {
   display: flex;
@@ -559,6 +562,11 @@ footer {
     font-size: 16px;
   }
 
+  .academic-note {
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
   .category-nav {
     gap: 23px;
   }
@@ -645,6 +653,11 @@ footer {
       I'm Shravani. Here are some ideas I've explored
       through data and code.
     </p>
+
+    <div class="academic-note">
+      M.Sc. Applied Data Science &middot;
+      Frankfurt School &middot; 2027
+    </div>
   </div>
 
   <nav class="category-nav" aria-label="Project categories">
@@ -1131,7 +1144,7 @@ function illustration(content, description) {
   `;
 }
 
-/* 01. Attention Ablation Reliability */
+/* Attention Ablation Reliability */
 
 function ablationArt() {
   const matrices = repeat(2, m =>
@@ -1170,7 +1183,7 @@ function ablationArt() {
   `, "Conceptual comparison of baseline and intervened attention heads");
 }
 
-/* 02. LLM Audit Bench */
+/* LLM Audit Bench */
 
 function auditArt() {
   const axes = [
@@ -1222,7 +1235,7 @@ function auditArt() {
   `, "Five conceptual dimensions of language model evaluation");
 }
 
-/* 03. RAG From Scratch */
+/* RAG From Scratch */
 
 function ragArt() {
   const selected = [8, 9, 15, 21];
@@ -1252,7 +1265,7 @@ function ragArt() {
   `, "Conceptual selection of relevant document chunks");
 }
 
-/* 04. Deep Fractals */
+/* Deep Fractals */
 
 function fractalArt() {
   const columns = 108;
@@ -1303,7 +1316,7 @@ function fractalArt() {
   `, "Computed Mandelbrot illustration representing complex-plane mathematics");
 }
 
-/* 05. XAI Credit Risk */
+/* XAI Credit Risk */
 
 function creditArt() {
   const values = [42, 65, 28, 47, 19, 32];
@@ -1327,7 +1340,7 @@ function creditArt() {
   `, "Illustrative positive and negative feature contributions");
 }
 
-/* 06. Tennis Elo Model */
+/* Tennis Elo Model */
 
 function tennisArt() {
   return illustration(`
@@ -1358,7 +1371,7 @@ function tennisArt() {
   `, "Stylised tennis court and ball trajectory");
 }
 
-/* 07. UNO RL Bot */
+/* UNO RL Bot */
 
 function unoArt() {
   const cards = [
@@ -1404,7 +1417,7 @@ function unoArt() {
   `, "Three stylised UNO playing cards");
 }
 
-/* 08. Decoding ESG */
+/* Decoding ESG */
 
 function esgArt() {
   const documentLines = repeat(7, i =>
@@ -1456,7 +1469,7 @@ function esgArt() {
   `, "Conceptual ESG disclosure analysis workflow");
 }
 
-/* 09. Applicant Tracking System */
+/* Applicant Tracking System */
 
 function atsArt() {
   const documents = repeat(2, m => `
@@ -1491,7 +1504,7 @@ function atsArt() {
   `, "Conceptual document similarity comparison");
 }
 
-/* 10. HYG Stellar Viz */
+/* HYG Stellar Viz */
 
 function stellarArt() {
   const stars = repeat(1300, i => {
@@ -1546,7 +1559,7 @@ function stellarArt() {
   `, "Illustrative spatial stellar distribution, not measured star coordinates");
 }
 
-/* 11. Python & Tableau */
+/* Python & Tableau */
 
 function tableauArt() {
   const lengths = [73, 51, 60, 35, 26];
@@ -1598,7 +1611,7 @@ function tableauArt() {
   `, "Illustrative content and engagement analytics dashboard");
 }
 
-/* Cache the illustrations */
+/* Cache illustrations */
 
 const artwork = {
   ablation: ablationArt(),
