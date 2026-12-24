@@ -1,564 +1,1920 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0B0C10">
-<title>Shravani | Applied Data Science</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Shravani's projects in data science, machine learning and computational research.">
+
+<title>Shravani</title>
+
+<script>
+try {
+  const saved = localStorage.getItem("portfolio-theme");
+  if (["light", "dark"].includes(saved)) {
+    document.documentElement.dataset.theme = saved;
+  }
+} catch {}
+</script>
+
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#0B0C10;
-  --bg2:#13151E;
-  --bg3:#1A1D27;
-  --border:#1E2130;
-  --border2:#2A2F44;
-  --text:#EEEDF0;
-  --muted:#6B7290;
-  --muted2:#C9D2E8;
-  --warm:#6C63FF;
-  --cool:#5EC4BB;
-  --max:1160px;
-  --r:4px;
-}
-html{scroll-behavior:smooth;font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;line-height:1.65;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-img{display:block;width:100%;height:100%;object-fit:cover}
-.w{width:min(var(--max),calc(100% - 48px));margin:0 auto}
+:root {
+  color-scheme: light;
 
-/* NAV */
-nav{position:sticky;top:0;left:0;right:0;z-index:200;background:rgba(11,12,16,0.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
-.nav-i{height:56px;display:flex;align-items:center;justify-content:center;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.nav-i::-webkit-scrollbar{display:none}
-.nav-links{display:flex;gap:2.25rem;align-items:center;white-space:nowrap}
-.nav-links a{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--muted);letter-spacing:0.05em;transition:color 130ms;padding:0.4rem 0}
-.nav-links a:hover{color:var(--text)}
-.nav-dot{width:4px;height:4px;border-radius:50%;background:var(--border2);flex-shrink:0}
+  --paper: #ffffff;
+  --ink: #22232c;
+  --muted: #656575;
+  --accent: #263477;
+  --periwinkle: #b4a9de;
+  --lavender: #e5e0f5;
+  --rule: #e5e3eb;
+  --control: #f3f1f7;
 
-/* HERO */
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 72px;position:relative;overflow:hidden}
-@supports (height: 100svh){.hero{min-height:100svh}}
-.attn-grid{position:absolute;inset:0;display:grid;pointer-events:none;z-index:0;opacity:0;transition:opacity 1200ms ease;grid-template-columns:repeat(22,1fr);grid-template-rows:repeat(12,1fr);gap:2px;padding:1px}
-.attn-grid.loaded{opacity:1}
-.attn-cell{border-radius:1px;background:var(--cool)}
-.hero-inner{position:relative;z-index:1}
-.hero-eyebrow{display:flex;align-items:center;gap:0.75rem;margin-bottom:3rem}
-.hero-eyebrow-line{width:28px;height:1px;background:var(--cool);opacity:0.5;flex-shrink:0}
-.hero-eyebrow-text{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--cool);letter-spacing:0.14em;opacity:0.9}
+  --serif: "Iowan Old Style", Charter, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Helvetica, Arial, sans-serif;
 
-.hero-h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.5rem,6vw,5.5rem);line-height:1;letter-spacing:-0.03em;margin-bottom:3.5rem}
-.hero-h1 .l1{display:block;color:var(--text)}
-.hero-h1 .l2{display:block;color:var(--warm)}
-
-.hero-bottom{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:end}
-.hero-desc{font-size:1rem;color:var(--muted2);line-height:1.85;max-width:50ch;font-weight:400}
-.hero-actions{display:flex;flex-direction:column;align-items:stretch;gap:1rem;width:260px}
-.cv-btn{display:flex;align-items:center;justify-content:center;gap:0.6rem;width:100%;background:var(--warm);color:#EEEDF0;font-family:'Syne',sans-serif;font-weight:700;font-size:0.78rem;letter-spacing:0.07em;padding:0.75rem 1.75rem;border-radius:var(--r);transition:opacity 140ms,transform 140ms;white-space:nowrap}
-.cv-btn:hover{opacity:0.88;transform:translateY(-1px)}
-.cv-btn svg{width:14px;height:14px;flex-shrink:0}
-.contact-r .cv-btn{width:auto;justify-content:center;align-self:center}
-.hero-socials{display:flex;gap:1rem;width:100%}
-.h-social{flex:1;font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--text);letter-spacing:0.06em;display:flex;align-items:center;justify-content:center;gap:0.5rem;padding:0.5rem 1rem;border:1px solid var(--border2);border-radius:var(--r);transition:border-color 130ms,color 130ms,background 130ms}
-.h-social:hover{border-color:var(--cool);color:var(--cool);background:rgba(94,196,187,0.06)}
-.h-social svg{width:13px;height:13px;flex-shrink:0;opacity:0.7}
-
-/* STACK */
-.stack{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2)}
-.stack-i{display:flex;align-items:center;min-height:56px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.stack-label{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--warm);letter-spacing:0.22em;display:flex;align-items:center;padding:0 1.75rem;border-right:1px solid var(--border);white-space:nowrap;flex-shrink:0;background:rgba(108,99,255,0.06)}
-.stack-pills{display:flex;flex-wrap:wrap;align-items:center}
-.stack-pill{font-family:'JetBrains Mono',monospace;font-size:0.76rem;font-weight:500;color:var(--text);letter-spacing:0.03em;padding:0 1.15rem;border-right:1px solid var(--border);height:56px;display:flex;align-items:center;gap:0.55rem;transition:color 130ms,background 130ms;white-space:nowrap}
-.stack-pill:hover{color:var(--cool);background:rgba(94,196,187,0.05)}
-.stack-icon{width:15px;height:15px;display:block;flex-shrink:0;object-fit:contain}
-
-/* SECTIONS */
-.sec{padding:96px 0;border-bottom:1px solid var(--border)}
-.sec-head{margin-bottom:60px;text-align:center}
-.sec-eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.95rem;color:var(--cool);letter-spacing:0.2em;margin-bottom:0.85rem;display:flex;align-items:center;justify-content:center;gap:0.55rem;opacity:0.95;font-weight:500}
-.sec-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.75rem,3.5vw,2.75rem);letter-spacing:-0.02em;color:var(--text);line-height:1.05;margin-bottom:0.75rem}
-.sec-desc{font-size:1.02rem;color:var(--muted2);line-height:1.95;max-width:60ch;margin:0 auto}
-
-/* YEAR DIVIDER */
-.yr-block{display:flex;align-items:center;gap:1.25rem;margin:52px 0 20px}
-.yr-num{font-family:'Syne',sans-serif;font-weight:700;font-size:0.72rem;color:var(--cool);letter-spacing:0.16em;flex-shrink:0}
-.yr-rule{flex:1;height:1px;background:var(--border)}
-.yr-count{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--muted);letter-spacing:0.08em;flex-shrink:0}
-
-/* PROJECT GRID */
-.proj-grid{display:grid;gap:1px;background:var(--border)}
-.proj-grid.g3{grid-template-columns:repeat(3,1fr)}
-.proj-grid.g2{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;grid-auto-rows:1fr}
-.proj-grid.g1{grid-template-columns:1fr}
-.proj{background:var(--bg2);display:flex;flex-direction:column;position:relative;overflow:hidden;transition:background 180ms;height:100%}
-.proj:hover{background:var(--bg3)}
-.proj-thumb{background:var(--bg);overflow:hidden;position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
-.proj-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(11,12,16,0.65));pointer-events:none;z-index:1}
-.proj-thumb img{width:100%;height:100%;object-fit:contain;object-position:center;padding:12px;transition:transform 500ms ease,opacity 500ms ease;opacity:0.95}
-.proj:hover .proj-thumb img{transform:scale(1.03);opacity:1}
-.proj-thumb-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--border2);letter-spacing:0.1em;z-index:0}
-.proj-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px;z-index:1;flex:1}
-.proj-cat{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--cool);letter-spacing:0.16em;opacity:0.9}
-.proj-name{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--text);line-height:1.2}
-.proj-desc{font-size:0.8rem;color:var(--muted2);line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.proj-arrow{position:absolute;top:16px;right:16px;width:26px;height:26px;border:1px solid var(--border2);border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 180ms,border-color 180ms;z-index:2}
-.proj-arrow svg{width:10px;height:10px;color:var(--muted2)}
-.proj:hover .proj-arrow{opacity:1;border-color:var(--cool)}
-.proj:hover .proj-arrow svg{color:var(--cool)}
-.proj-grid.g2 .proj-thumb{aspect-ratio:16/9}
-.proj-grid.g1 .proj-thumb{aspect-ratio:32/9}
-
-/* BACKGROUND TABLE */
-.bg-table{border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
-.bg-row{display:grid;grid-template-columns:175px 1fr auto;gap:2rem;padding:1.6rem 1.8rem;border-bottom:1px solid var(--border);align-items:start;transition:background 150ms}
-.bg-row:last-child{border-bottom:none}
-.bg-row:hover{background:var(--bg2)}
-.bg-period{font-family:'JetBrains Mono',monospace;font-size:0.67rem;color:var(--muted);letter-spacing:0.02em;white-space:nowrap;line-height:1.7;padding-top:2px}
-.bg-role{font-family:'Syne',sans-serif;font-weight:700;font-size:0.92rem;color:var(--text);margin-bottom:5px;line-height:1.2}
-.bg-sub{font-family:'JetBrains Mono',monospace;font-size:0.63rem;color:var(--muted2);letter-spacing:0.02em;line-height:1.7}
-.bg-org{font-family:'JetBrains Mono',monospace;font-size:0.67rem;color:var(--muted2);text-align:right;white-space:nowrap;padding-top:2px}
-.bg-type{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:0.56rem;letter-spacing:0.14em;padding:3px 9px;border:1px solid var(--border2);border-radius:2px;color:var(--muted);margin-top:8px}
-.bg-type.edu{border-color:rgba(94,196,187,0.3);color:var(--cool)}
-.bg-type.work{border-color:rgba(108,99,255,0.3);color:var(--warm)}
-
-/* CONTACT */
-.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
-.contact-l{background:var(--bg2);padding:3.5rem}
-.contact-r{background:var(--bg3);padding:3.5rem;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.5rem;text-align:center}
-.contact-h{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.25rem,4.5vw,3.5rem);line-height:0.92;letter-spacing:-0.035em;color:var(--text);margin-bottom:1.25rem}
-.contact-h em{font-style:normal;color:var(--warm)}
-.contact-note{font-size:0.92rem;color:var(--muted2);line-height:1.9;max-width:38ch;margin-bottom:1.5rem}
-.contact-link-row{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-bottom:1px solid var(--border);gap:1rem}
-.contact-link-row:first-of-type{border-top:1px solid var(--border)}
-.contact-link-row span:first-child{font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.16em;color:var(--muted);flex-shrink:0}
-.contact-link-row span:last-child{font-size:0.82rem;color:var(--muted2);transition:color 130ms;overflow-wrap:anywhere;text-align:right}
-.contact-link-row:hover span:last-child{color:var(--cool)}
-.contact-r-tagline{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;color:var(--text);line-height:1.35;max-width:30ch}
-.contact-r-note{font-size:0.86rem;color:var(--muted2);line-height:1.75;max-width:30ch}
-
-/* FOOTER */
-footer{padding:1.5rem 0;border-top:1px solid var(--border)}
-.foot-i{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem}
-.foot-brand{font-family:'Syne',sans-serif;font-weight:700;font-size:0.82rem;color:var(--muted)}
-.foot-brand em{color:var(--warm);font-style:normal}
-.foot-meta{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--muted);letter-spacing:0.08em}
-
-/* REVEAL */
-.reveal{opacity:0;transform:translateY(22px);transition:opacity 600ms ease,transform 600ms ease}
-.reveal.in{opacity:1;transform:translateY(0)}
-
-/* RESPONSIVE : tablet and below */
-@media(max-width:960px){
-  .hero-bottom{grid-template-columns:1fr;gap:2rem}
-  .hero-actions{align-items:stretch;width:100%;max-width:320px}
-  .proj-grid.g3{grid-template-columns:repeat(2,1fr)}
-  .bg-row{grid-template-columns:1fr 1fr;row-gap:0.5rem}
-  .bg-org{text-align:left;grid-column:1/-1}
-  .contact-wrap{grid-template-columns:1fr}
+  --width: 1120px;
 }
 
-/* RESPONSIVE : phones */
-@media(max-width:580px){
-  .w{width:min(var(--max),calc(100% - 32px))}
-  .hero{padding:96px 0 56px}
-  .hero-h1{margin-bottom:2.5rem}
-  .hero-eyebrow{margin-bottom:2rem}
-  .nav-links{gap:1.25rem}
-  .nav-dot{display:none}
-  .sec{padding:64px 0}
-  .sec-head{margin-bottom:40px}
-  .proj-grid.g3,.proj-grid.g2{grid-template-columns:1fr}
-  .proj-grid.g2 .proj-thumb,.proj-grid.g1 .proj-thumb{aspect-ratio:16/9}
-  .stack-pill{padding:0 0.9rem;font-size:0.68rem}
-  .contact-l,.contact-r{padding:2rem}
-  .contact-link-row{flex-direction:column;align-items:flex-start;gap:0.25rem}
-  .contact-link-row span:last-child{text-align:left}
-  .bg-row{grid-template-columns:1fr;padding:1.3rem 1.4rem}
-  .bg-period{white-space:normal}
-  .foot-i{flex-direction:column;align-items:flex-start}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --paper: #171816;
+    --ink: #f2f0e9;
+    --muted: #b5b3bf;
+    --accent: #c4b8ed;
+    --rule: #373735;
+    --control: #29292e;
+  }
 }
 
-/* RESPONSIVE : small phones */
-@media(max-width:400px){
-  .w{width:min(var(--max),calc(100% - 24px))}
-  .hero{padding:88px 0 48px}
-  .hero-eyebrow{gap:0.5rem}
-  .hero-eyebrow-text{font-size:0.6rem;letter-spacing:0.1em}
-  .hero-h1{font-size:clamp(2.1rem,10vw,3.2rem)}
-  .hero-desc{font-size:0.92rem;max-width:100%}
-  .hero-actions{width:100%;max-width:100%}
-  .hero-socials{flex-direction:column}
-  .stack-label{padding:0 1.1rem;font-size:0.55rem}
-  .stack-pill{padding:0 0.7rem;font-size:0.64rem;height:48px}
-  .stack-i{min-height:48px}
-  .sec-eyebrow{font-size:0.8rem}
-  .sec-title{font-size:clamp(1.5rem,7vw,2rem)}
-  .contact-l,.contact-r{padding:1.5rem}
-  .contact-h{font-size:clamp(1.9rem,10vw,2.6rem)}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #171816;
+  --ink: #f2f0e9;
+  --muted: #b5b3bf;
+  --accent: #c4b8ed;
+  --rule: #373735;
+  --control: #29292e;
 }
 
-@media(prefers-reduced-motion){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none!important;animation:none!important}
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+button:disabled {
+  opacity: .3;
+  cursor: default;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: #b4a9de;
+  color: #263477;
+}
+
+.shell {
+  width: min(var(--width), calc(100% - 96px));
+  margin-inline: auto;
+}
+
+/* Navigation */
+
+.navigation {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 28px;
+  min-height: 76px;
+}
+
+.navigation a {
+  font-size: 13px;
+  color: var(--muted);
+  transition: color 160ms ease;
+}
+
+.navigation a:hover {
+  color: var(--accent);
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--accent);
+  transition: background 160ms ease;
+}
+
+.icon-button:hover:not(:disabled) {
+  background: var(--control);
+}
+
+.icon-button svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Introduction */
+
+.intro {
+  padding: 60px 0 56px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.intro h1 {
+  margin: 0 0 16px;
+  color: var(--accent);
+  font: 400 clamp(38px, 5vw, 56px)/1.15 var(--serif);
+  letter-spacing: -.035em;
+}
+
+.intro p {
+  max-width: 560px;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(16px, 2vw, 18px);
+  line-height: 1.75;
+}
+
+/* Category navigation */
+
+.category-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 20px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.category-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.category-nav a {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 13px;
+  transition: color 150ms ease;
+}
+
+.category-nav a:hover,
+.category-nav a.active {
+  color: var(--accent);
+}
+
+/* Project galleries */
+
+.category {
+  padding: 36px 0 42px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.category-header h2 {
+  margin: 0;
+  font: 400 clamp(22px, 3vw, 28px)/1.3 var(--serif);
+  letter-spacing: -.025em;
+}
+
+.gallery-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.gallery-controls .icon-button {
+  width: 34px;
+  height: 34px;
+  background: var(--control);
+}
+
+.gallery-controls svg {
+  width: 15px;
+  height: 15px;
+}
+
+.gallery {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 44px) / 3);
+  gap: 22px;
+  padding: 4px 0 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.project {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.project-button {
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+}
+
+/* Unified illustration system */
+
+.cover {
+  display: grid;
+  place-items: center;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e5e0f5;
+}
+
+.cover-art {
+  display: block;
+  width: 90%;
+  height: 90%;
+  transition: transform 400ms cubic-bezier(.2,.7,.2,1);
+}
+
+.cover-art text {
+  font-family: var(--sans);
+}
+
+@media (hover: hover) {
+  .project-button:hover .cover-art {
+    transform: scale(1.045);
+  }
+}
+
+/* Project information */
+
+.project-info {
+  padding: 15px 1px 0;
+}
+
+.project-type {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.project-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -.02em;
+}
+
+.project-arrow {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--accent);
+  transition: transform 180ms ease;
+}
+
+.project-arrow svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.project-description {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.project-button:hover .project-title {
+  color: var(--accent);
+}
+
+.project-button:hover .project-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Minimal gallery progress */
+
+.gallery-progress {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.progress-track {
+  position: relative;
+  width: 64px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--rule);
+}
+
+.progress-fill {
+  position: absolute;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--periwinkle);
+}
+
+/* Project detail view */
+
+.project-dialog {
+  width: min(720px, calc(100% - 36px));
+  max-height: 90dvh;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.project-dialog::backdrop {
+  background: rgba(20, 20, 30, .42);
+  backdrop-filter: blur(7px);
+}
+
+.dialog-top {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.dialog-category {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dialog-close {
+  background: var(--control);
+}
+
+.dialog-content {
+  padding: 28px 32px 36px;
+}
+
+.dialog-cover {
+  aspect-ratio: 16 / 9;
+  max-height: 300px;
+}
+
+.dialog-cover .cover-art {
+  width: 100%;
+  height: 100%;
+}
+
+.dialog-title {
+  margin: 26px 0 12px;
+  font: 400 32px/1.25 var(--serif);
+  letter-spacing: -.025em;
+}
+
+.dialog-description {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.dialog-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dialog-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.dialog-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.dialog-link:hover {
+  opacity: .7;
+}
+
+/* Footer */
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 30px 0 42px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer-name {
+  color: var(--ink);
+  font: 400 18px var(--serif);
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+/* Responsive layout */
+
+@media (max-width: 1000px) {
+  .shell {
+    width: calc(100% - 64px);
+  }
+
+  .gallery {
+    grid-auto-columns: calc((100% - 20px) / 2);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .shell {
+    width: calc(100% - 40px);
+  }
+
+  .navigation {
+    min-height: 64px;
+    gap: 22px;
+  }
+
+  .intro {
+    padding: 36px 0 38px;
+  }
+
+  .intro h1 {
+    font-size: 39px;
+  }
+
+  .intro p {
+    font-size: 16px;
+  }
+
+  .category-nav {
+    gap: 23px;
+  }
+
+  .category {
+    padding: 28px 0 32px;
+  }
+
+  .category-header h2 {
+    font-size: 22px;
+  }
+
+  .gallery {
+    grid-auto-columns: 78%;
+    gap: 16px;
+  }
+
+  .project-title {
+    font-size: 15px;
+  }
+
+  .gallery-controls {
+    gap: 3px;
+  }
+
+  .gallery-controls .icon-button {
+    width: 30px;
+    height: 30px;
+  }
+
+  .dialog-content {
+    padding: 20px 20px 28px;
+  }
+
+  .dialog-title {
+    font-size: 27px;
+  }
+
+  footer {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  .gallery {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 </style>
 </head>
+
 <body>
 
-<nav>
-  <div class="w nav-i">
-    <div class="nav-links">
-      <a href="#projects">Projects</a>
-      <div class="nav-dot"></div>
-      <a href="#background">Background</a>
-      <div class="nav-dot"></div>
-      <a href="#contact">Contact</a>
-    </div>
+<header class="shell">
+  <nav class="navigation" aria-label="Main navigation">
+    <a href="./CV.pdf" target="_blank" rel="noopener">CV</a>
+
+    <a href="https://github.com/Shravani018"
+       target="_blank" rel="noopener noreferrer">
+      GitHub
+    </a>
+
+    <a href="mailto:shravani._@outlook.com">Email</a>
+
+    <button class="icon-button"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch colour theme">
+    </button>
+  </nav>
+
+  <div class="intro">
+    <h1>Hello there.</h1>
+
+    <p>
+      I'm Shravani. Here are some ideas I've explored
+      through data and code.
+    </p>
   </div>
-</nav>
 
-<section class="hero">
-  <div class="attn-grid" id="attnGrid" aria-hidden="true"></div>
-  <div class="w hero-inner">
-    <div class="hero-eyebrow">
-      <div class="hero-eyebrow-line"></div>
-      <span class="hero-eyebrow-text">APPLIED AI · ML RESEARCH · XAI · NLP</span>
-    </div>
-    <h1 class="hero-h1">
-      <span class="l1">Shravani</span>
-      <span class="l2">Mahadeshwar</span>
-    </h1>
-    <div class="hero-bottom">
-      <p class="hero-desc">Master's student focused on explainability, NLP, and AI Safety, applying machine learning research methods to real-world problems.</p>
-      <div class="hero-actions">
-        <a class="cv-btn" href="./CV.pdf" download>
-          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v8M5 7l3 3 3-3M3 12h10"/></svg>
-          Download CV
-        </a>
-        <div class="hero-socials">
-          <a class="h-social" href="https://github.com/Shravani018" target="_blank" rel="noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-            GitHub
-          </a>
-          <a class="h-social" href="mailto:shravani._@outlook.com">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            Email
-          </a>
-        </div>
-      </div>
-    </div>
+  <nav class="category-nav" aria-label="Project categories">
+    <a href="#language-models">Language models</a>
+    <a href="#machine-learning">Machine learning</a>
+    <a href="#text-analytics">Text analytics</a>
+    <a href="#visualisation">Visualisation</a>
+  </nav>
+</header>
+
+<main class="shell" id="collection"></main>
+
+<footer class="shell">
+  <div>
+    <div class="footer-name">Shravani</div>
+    <div>Frankfurt, Germany</div>
   </div>
-</section>
 
-<div class="stack">
-  <div class="w">
-    <div class="stack-i">
-      <span class="stack-label">STACK</span>
-      <div class="stack-pills">
-        <span class="stack-pill"><img class="stack-icon" src="https://cdn.simpleicons.org/python/EEEDF0" alt="">Python</span>
-        <span class="stack-pill"><img class="stack-icon" src="https://cdn.simpleicons.org/r/EEEDF0" alt="">R</span>
-        <span class="stack-pill">SQL</span>
-        <span class="stack-pill"><img class="stack-icon" src="https://cdn.simpleicons.org/apachespark/EEEDF0" alt="">Spark</span>
-        <span class="stack-pill"><img class="stack-icon" src="images/icons8-power-bi-logo-50.png" alt="">Power BI</span>
-        <span class="stack-pill"><img class="stack-icon" src="images/icons8-tableau-software-50.png" alt="">Tableau</span>
-        <span class="stack-pill"><img class="stack-icon" src="https://cdn.simpleicons.org/streamlit/EEEDF0" alt="">Streamlit</span>
-        <span class="stack-pill"><img class="stack-icon" src="images/icons8-amazon-s3-50.png" alt="">AWS</span>
-        <span class="stack-pill"><img class="stack-icon" src="https://cdn.simpleicons.org/docker/EEEDF0" alt="">Docker</span>
-        <span class="stack-pill"><img class="stack-icon" src="https://cdn.simpleicons.org/n8n/EEEDF0" alt="">n8n</span>
-      </div>
-    </div>
-  </div>
-</div>
+  <div class="footer-links">
+    <a href="https://github.com/Shravani018"
+       target="_blank" rel="noopener noreferrer">
+      GitHub
+    </a>
 
-<section class="sec" id="projects">
-  <div class="w">
-    <div class="sec-head reveal">
-      <div class="sec-eyebrow">PROJECT COLLECTION</div>
-    </div>
+    <a href="mailto:shravani._@outlook.com">Email</a>
 
-    <div class="reveal">
-      <div class="yr-block">
-        <span class="yr-num">2026</span>
-        <div class="yr-rule"></div>
-        <span class="yr-count">5 projects</span>
-      </div>
-
-      <div class="proj-grid g2" style="margin-bottom:1px">
-        <a class="proj" href="https://shravani018.github.io/interpreting-transformer-hallucinations/" target="_blank" rel="noreferrer">
-          <div class="proj-thumb">
-            <span class="proj-thumb-ph">no_img</span>
-            <img src="images/transformer.png" alt="Interpreting Transformer Hallucinations" loading="lazy" onerror="this.remove()">
-          </div>
-          <div class="proj-body">
-            <p class="proj-cat">INTERPRETABILITY · NLP</p>
-            <p class="proj-name">Interpreting Transformer Hallucinations</p>
-            <p class="proj-desc">Traced a factual hallucination in GPT-Neo-125M across 144 attention heads, isolating a sparse 3-head circuit and using integrated gradients to show attention does not equal causation.</p>
-          </div>
-          <div class="proj-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M4 2h6v6"/></svg></div>
-        </a>
-        <a class="proj" href="https://github.com/Shravani018/llm-audit-bench" target="_blank" rel="noreferrer">
-          <div class="proj-thumb">
-            <span class="proj-thumb-ph">no_img</span>
-            <img src="images/audit.png" alt="LLM Audit Bench" loading="lazy" onerror="this.remove()">
-          </div>
-          <div class="proj-body">
-            <p class="proj-cat">EVALUATION · TRUST</p>
-            <p class="proj-name">LLM Audit Bench</p>
-            <p class="proj-desc">Built a scoring pipeline that audited 5 open-source LLMs on fairness, robustness, explainability, transparency, and privacy, ranking models with a weighted trustworthiness index.</p>
-          </div>
-          <div class="proj-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M4 2h6v6"/></svg></div>
-        </a>
-      </div>
-
-      <div class="proj-grid g3">
-        <a class="proj" href="https://github.com/Shravani018/rag-from-scratch" target="_blank" rel="noreferrer">
-          <div class="proj-thumb" style="aspect-ratio:16/9">
-            <span class="proj-thumb-ph">no_img</span>
-            <img src="images/rag.png" alt="RAG From Scratch" loading="lazy" onerror="this.remove()">
-          </div>
-          <div class="proj-body">
-            <p class="proj-cat">RETRIEVAL · LLM</p>
-            <p class="proj-name">Q&A Agent for Legal & Academic Papers</p>
-            <p class="proj-desc">Engineered a fully local RAG pipeline with no framework dependencies, combining sentence-transformer embeddings, ChromaDB retrieval, and Ollama generation.</p>
-          </div>
-          <div class="proj-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M4 2h6v6"/></svg></div>
-        </a>
-        <a class="proj" href="https://github.com/Shravani018/hyg-stellar-viz" target="_blank" rel="noreferrer">
-          <div class="proj-thumb" style="aspect-ratio:16/9">
-            <span class="proj-thumb-ph">no_img</span>
-            <img src="images/sky_heatmap.png" alt="HYG Stellar Viz" loading="lazy" onerror="this.remove()">
-          </div>
-          <div class="proj-body">
-            <p class="proj-cat">VISUALIZATION · DATA</p>
-            <p class="proj-name">HYG Stellar Viz</p>
-            <p class="proj-desc">Built an interactive density map of the HYG Star Database, applying celestial projections to explore the spatial distribution of over 41,000 nearby stars.</p>
-          </div>
-          <div class="proj-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M4 2h6v6"/></svg></div>
-        </a>
-        <a class="proj" href="https://github.com/Shravani018/uno_assignment5" target="_blank" rel="noreferrer">
-          <div class="proj-thumb" style="aspect-ratio:16/9">
-            <span class="proj-thumb-ph">no_img</span>
-            <img src="images/uno.png" alt="UNO RL Bot" loading="lazy" onerror="this.remove()">
-          </div>
-          <div class="proj-body">
-            <p class="proj-cat">SOFTWARE DESIGN · RL</p>
-            <p class="proj-name">UNO Agent Arena</p>
-            <p class="proj-desc">Designed a competitive UNO environment with rule-based, Monte Carlo Tree Search, and reinforcement learning agents, benchmarked through tournament play and a Streamlit interface.</p>
-          </div>
-          <div class="proj-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M4 2h6v6"/></svg></div>
-        </a>
-      </div>
-    </div>
-
-    <div class="reveal">
-      <div class="yr-block">
-        <span class="yr-num">2025</span>
-        <div class="yr-rule"></div>
-        <span class="yr-count">4 projects</span>
-      </div>
-      <div class="proj-grid g2">
-        <a class="proj" href="https://github.com/Shravani018/xai-credit-risk-analysis" target="_blank" rel="noreferrer">
-          <div class="proj-thumb">
-            <span class="proj-thumb-ph">no_img</span>
-            <img src="images/Demo.gif" alt="XAI Credit Risk Dashboard" loading="lazy" onerror="this.remove()">
-          </div>
-          <div class="proj-body">
-            <p class="proj-cat">XAI · CREDIT RISK</p>
-            <p class="proj-name">XAI Credit Risk Analysis</p>
-            <p class="proj-desc">Benchmarked 4 ML models on the German Credit dataset, selecting Random Forest at 0.79 ROC-AUC and explaining predictions with SHAP and LIME through an interactive dashboard.</p>
-          </div>
-          <div class="proj-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M4 2h6v6"/></svg></div>
-        </a>
-        <a class="proj" href="https://github.com/Shravani018/deepfractals" target="_blank" rel="noreferrer">
-          <div class="proj-thumb">
-            <span class="proj-thumb-ph">no_img</span>
-            <img src="images/deep.png" alt="Deep Fractals" loading="lazy" onerror="this.remove()">
-          </div>
-          <div class="proj-body">
-            <p class="proj-cat">GENERATIVE · COMPUTATION</p>
-            <p class="proj-name">Deep Fractals</p>
-            <p class="proj-desc">Visualized deep learning optimization dynamics through fractal geometry, connecting complex systems theory to neural network training behavior.</p>
-          </div>
-          <div class="proj-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M4 2h6v6"/></svg></div>
-        </a>
-        <a class="proj" href="https://github.com/Shravani018/Decoding-ESG-Measuring-Clarity-and-Greenwashing-in-Corporate-Disclosures" target="_blank" rel="noreferrer">
-          <div class="proj-thumb">
-            <span class="proj-thumb-ph">no_img</span>
-            <img src="images/esg.png" alt="Decoding ESG" loading="lazy" onerror="this.remove()">
-          </div>
-          <div class="proj-body">
-            <p class="proj-cat">NLP · FINANCE</p>
-            <p class="proj-name">Decoding ESG</p>
-            <p class="proj-desc">Built an NLP pipeline analyzing 10 years of S&P 500 disclosures, designing a Greenwashing Risk Index and a Concreteness Score to rank companies on disclosure quality.</p>
-          </div>
-          <div class="proj-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M4 2h6v6"/></svg></div>
-        </a>
-        <a class="proj" href="https://github.com/Shravani018/tennis-elo-probabilistic-model" target="_blank" rel="noreferrer">
-          <div class="proj-thumb">
-            <span class="proj-thumb-ph">no_img</span>
-            <img src="images/Streamlit_Demo.gif" alt="Tennis Elo Model" loading="lazy" onerror="this.remove()">
-          </div>
-          <div class="proj-body">
-            <p class="proj-cat">PROBABILISTIC MODELING</p>
-            <p class="proj-name">Tennis Elo Model</p>
-            <p class="proj-desc">Built a match prediction system using Elo ratings and Monte Carlo simulation, delivering probabilistic sports analytics through an interactive interface.</p>
-          </div>
-          <div class="proj-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M4 2h6v6"/></svg></div>
-        </a>
-      </div>
-    </div>
-
-    <div class="reveal">
-      <div class="yr-block">
-        <span class="yr-num">2023–2024</span>
-        <div class="yr-rule"></div>
-        <span class="yr-count">2 projects</span>
-      </div>
-      <div class="proj-grid g2">
-        <a class="proj" href="https://github.com/jayesh15/applicant-tracking-system-nlp" target="_blank" rel="noreferrer">
-          <div class="proj-thumb">
-            <span class="proj-thumb-ph">no_img</span>
-            <img src="images/ats.png" alt="Applicant Tracking System" loading="lazy" onerror="this.remove()">
-          </div>
-          <div class="proj-body">
-            <p class="proj-cat">2024 · NLP · RECRUITING</p>
-            <p class="proj-name">Applicant Tracking System</p>
-            <p class="proj-desc">Built an NLP-based resume screening tool with PDF and DOCX ingestion, keyword extraction, and job-description similarity scoring through a Streamlit interface.</p>
-          </div>
-          <div class="proj-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M4 2h6v6"/></svg></div>
-        </a>
-        <a class="proj" href="https://github.com/Shravani018/Python-And-Tableau" target="_blank" rel="noreferrer">
-          <div class="proj-thumb" style="aspect-ratio:16/9">
-            <span class="proj-thumb-ph">no_img</span>
-            <img src="images/tableau.png" alt="Python and Tableau Analytics" loading="lazy" onerror="this.remove()">
-          </div>
-          <div class="proj-body">
-            <p class="proj-cat">2023 · VISUALIZATION · ANALYTICS</p>
-            <p class="proj-name">Python and Tableau Analytics</p>
-            <p class="proj-desc">Combined Python preprocessing with Tableau dashboards to analyze BlogMe article sentiment, engagement patterns, and content performance end to end.</p>
-          </div>
-          <div class="proj-arrow"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M4 2h6v6"/></svg></div>
-        </a>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section class="sec" id="background">
-  <div class="w">
-    <div class="sec-head reveal">
-      <div class="sec-eyebrow">BACKGROUND</div>
-      <h2 class="sec-title">Education and Experience</h2>
-    </div>
-    <div class="bg-table reveal">
-      <div class="bg-row">
-        <span class="bg-period">Sep 2025 – Sep 2027</span>
-        <div>
-          <p class="bg-role">M.Sc. Applied Data Science</p>
-          <p class="bg-sub">Machine Learning · Deep Learning · Databases · Cloud Computing</p>
-          <p class="bg-sub">Grade 1.9 (DE scale)</p>
-          <span class="bg-type edu">POSTGRADUATE</span>
-        </div>
-        <span class="bg-org">Frankfurt School of Finance<br>and Management</span>
-      </div>
-      <div class="bg-row">
-        <span class="bg-period">Jun 2024 – Jan 2025<br>Sep 2023 – Feb 2024</span>
-        <div>
-          <p class="bg-role" style="margin-top:4px">Junior Data and Business Analyst</p>
-          <p class="bg-role">Data Science Intern</p>
-          <p class="bg-sub" style="margin-top:6px">Analytics, reporting, automation, and data-driven decision-making</p>
-          <span class="bg-type work">JM FINANCIAL SERVICES</span>
-        </div>
-        <span class="bg-org">Financial Services</span>
-      </div>
-      <div class="bg-row">
-        <span class="bg-period">Sep 2021 – May 2024</span>
-        <div>
-          <p class="bg-role">B.Sc. Data Science and Business Analytics</p>
-          <p class="bg-sub">Time Series Analysis · NLP · Computer Vision</p>
-          <p class="bg-sub">Grade 9.52 / 10.00</p>
-          <span class="bg-type edu">UNDERGRADUATE</span>
-        </div>
-        <span class="bg-org">University of Mumbai</span>
-      </div>
-      
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="contact" style="border-bottom:none">
-  <div class="w">
-    <div class="sec-head reveal">
-      <div class="sec-eyebrow">CONTACT</div>
-      <h2 class="sec-title">Get in Touch</h2>
-    </div>
-    <div class="contact-wrap reveal">
-      <div class="contact-l">
-        <h2 class="contact-h">Let's<br>work<br><em>together.</em></h2>
-        <p class="contact-note">Based in Frankfurt, open to internships, research collaborations, and opportunities in machine learning.</p>
-        <a class="contact-link-row" href="mailto:shravani._@outlook.com" style="display:flex">
-          <span>EMAIL</span><span>shravani._@outlook.com</span>
-        </a>
-        <a class="contact-link-row" href="https://github.com/Shravani018" target="_blank" rel="noreferrer" style="display:flex">
-          <span>GITHUB</span><span>github.com/Shravani018</span>
-        </a>
-      </div>
-      <div class="contact-r">
-        <p class="contact-r-tagline">Download the full CV for education, experience, and selected projects.</p>
-        <a class="cv-btn" href="./CV.pdf" download>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v8M5 7l3 3 3-3M3 12h10"/></svg>
-          Download CV
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="w foot-i">
-    <span class="foot-brand">Shravani <em>Mahadeshwar</em></span>
-    <span class="foot-meta">© 2026 · FRANKFURT, DE</span>
+    <span>2027</span>
   </div>
 </footer>
 
+<dialog class="project-dialog"
+        id="project-dialog"
+        aria-labelledby="dialog-title">
+
+  <div class="dialog-top">
+    <span class="dialog-category" id="dialog-category"></span>
+
+    <button class="icon-button dialog-close"
+            id="dialog-close"
+            type="button"
+            aria-label="Close project">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 6L18 18M18 6L6 18"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="dialog-content" id="dialog-content"></div>
+</dialog>
+
 <script>
-(function(){
-  const grid=document.getElementById('attnGrid');
-  if(!grid)return;
-  const total=22*12;
-  const frag=document.createDocumentFragment();
-  for(let i=0;i<total;i++){
-    const d=document.createElement('div');
-    d.className='attn-cell';
-    const v=Math.random()<0.12?Math.random()*0.22+0.05:Math.random()*0.032;
-    d.style.opacity=v.toFixed(3);
-    frag.appendChild(d);
+"use strict";
+
+/* Icons */
+
+const icons = {
+  moon: `
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.5 14.5A8.7 8.7 0 0 1 9.5 3.5
+               8.8 8.8 0 1 0 20.5 14.5Z"/>
+    </svg>
+  `,
+
+  sun: `
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2V4M12 20V22M2 12H4M20 12H22
+               M4.9 4.9L6.3 6.3M17.7 17.7L19.1 19.1
+               M19.1 4.9L17.7 6.3M6.3 17.7L4.9 19.1"/>
+    </svg>
+  `,
+
+  left: `
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M15 5L8 12L15 19"/>
+    </svg>
+  `,
+
+  right: `
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9 5L16 12L9 19"/>
+    </svg>
+  `,
+
+  external: `
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 18L18 6M8 6H18V16"/>
+    </svg>
+  `
+};
+
+/* Theme */
+
+const root = document.documentElement;
+const themeButton = document.getElementById("theme-toggle");
+const systemTheme = window.matchMedia(
+  "(prefers-color-scheme: dark)"
+);
+
+function currentTheme() {
+  return root.dataset.theme ||
+    (systemTheme.matches ? "dark" : "light");
+}
+
+function updateTheme() {
+  const dark = currentTheme() === "dark";
+
+  themeButton.innerHTML = dark ? icons.sun : icons.moon;
+
+  themeButton.setAttribute(
+    "aria-label",
+    dark ? "Switch to light mode" : "Switch to dark mode"
+  );
+
+  document.querySelector('meta[name="theme-color"]')
+    .setAttribute("content", dark ? "#171816" : "#ffffff");
+}
+
+themeButton.addEventListener("click", () => {
+  const next = currentTheme() === "dark" ? "light" : "dark";
+
+  root.dataset.theme = next;
+
+  try {
+    localStorage.setItem("portfolio-theme", next);
+  } catch {}
+
+  updateTheme();
+});
+
+systemTheme.addEventListener("change", updateTheme);
+updateTheme();
+
+/* Project collection */
+
+const github = "https://github.com/Shravani018/";
+
+const categories = [
+  {
+    id: "language-models",
+    title: "Language models & AI",
+    projects: [
+      {
+        id: "ablation",
+        title: "Attention Ablation Reliability",
+        type: "Mechanistic interpretability",
+
+        short:
+          "When better attribution scores do not mean better factual recall.",
+
+        description:
+          "An empirical investigation of intervention reliability " +
+          "in GPT-Neo-125M using CounterFact. Across 78,400 " +
+          "interventions, the study compares zero and reference-mean " +
+          "replacement at matched token positions. Held-out evaluation " +
+          "shows that improved contrastive logits can coincide with " +
+          "declining correct-answer probability. The work examines " +
+          "attribution reliability rather than claiming to identify " +
+          "a hallucination-specific circuit.",
+
+        methods: [
+          "GPT-Neo-125M",
+          "CounterFact",
+          "PyTorch",
+          "Causal interventions",
+          "Fact-level bootstrap"
+        ],
+
+        repo: github + "attention-ablation-reliability",
+
+        report:
+          "https://shravani018.github.io/attention-ablation-reliability/"
+      },
+
+      {
+        id: "audit",
+        title: "LLM Audit Bench",
+        type: "Model evaluation",
+
+        short:
+          "Evaluating language models across five dimensions of trustworthiness.",
+
+        description:
+          "A modular evaluation framework for open-source language " +
+          "models covering transparency, fairness, robustness, " +
+          "explainability and privacy. The framework combines " +
+          "dimension-specific probes with comparative scoring " +
+          "and visual analysis.",
+
+        methods: [
+          "Python",
+          "LLM evaluation",
+          "Benchmarking",
+          "Responsible AI"
+        ],
+
+        repo: github + "llm-audit-bench"
+      },
+
+      {
+        id: "rag",
+        title: "RAG From Scratch",
+        type: "Retrieval & generation",
+
+        short:
+          "Finding relevant context before generating an answer.",
+
+        description:
+          "An end-to-end retrieval-augmented generation pipeline " +
+          "covering document ingestion, chunking, semantic " +
+          "embeddings, vector retrieval and context-aware " +
+          "response generation.",
+
+        methods: [
+          "Python",
+          "Embeddings",
+          "Semantic retrieval",
+          "RAG"
+        ],
+
+        repo: github + "rag-from-scratch"
+      }
+    ]
+  },
+
+  {
+    id: "machine-learning",
+    title: "Machine learning & modelling",
+    projects: [
+      {
+        id: "fractals",
+        title: "Deep Fractals",
+        type: "Computational mathematics",
+
+        short:
+          "Exploring the geometry of neural networks and optimisation.",
+
+        description:
+          "A computational exploration of neural network dynamics " +
+          "through complex-plane mathematics and fractal visualisation. " +
+          "The experiments examine forward-pass behaviour, convergence " +
+          "and gradient descent basins. The cover uses a Mandelbrot " +
+          "illustration as a mathematical motif, not as a measured " +
+          "output of the neural network experiments.",
+
+        methods: [
+          "Python",
+          "Numerical computation",
+          "Complex geometry",
+          "Optimisation"
+        ],
+
+        repo: github + "deepfractals"
+      },
+
+      {
+        id: "credit",
+        title: "XAI Credit Risk Analysis",
+        type: "Explainable AI",
+
+        short:
+          "Understanding the features behind credit risk predictions.",
+
+        description:
+          "An explainable credit risk prediction system combining " +
+          "Random Forest models with SHAP and LIME explanations. " +
+          "An interactive dashboard supports the examination of " +
+          "individual predictions and contributing features.",
+
+        methods: [
+          "Random Forest",
+          "SHAP",
+          "LIME",
+          "Streamlit"
+        ],
+
+        repo: github + "xai-credit-risk-analysis"
+      },
+
+      {
+        id: "tennis",
+        title: "Tennis Elo Model",
+        type: "Probabilistic modelling",
+
+        short:
+          "Surface-aware player ratings and tournament simulation.",
+
+        description:
+          "A surface-aware Elo rating system for tennis match " +
+          "prediction, combining probabilistic forecasting " +
+          "with Monte Carlo tournament simulation.",
+
+        methods: [
+          "Python",
+          "Elo ratings",
+          "Monte Carlo",
+          "Streamlit"
+        ],
+
+        repo: github + "tennis-elo-probabilistic-model"
+      },
+
+      {
+        id: "uno",
+        title: "UNO RL Bot",
+        type: "Reinforcement learning",
+
+        short:
+          "Competitive learning agents in a card-game environment.",
+
+        description:
+          "A competitive UNO environment featuring rule-based, " +
+          "Monte Carlo Tree Search and reinforcement learning " +
+          "agents, supported by tournament benchmarking and " +
+          "an interactive game interface.",
+
+        methods: [
+          "Python",
+          "Reinforcement learning",
+          "MCTS",
+          "Agent evaluation"
+        ],
+
+        repo: github + "uno_assignment5"
+      }
+    ]
+  },
+
+  {
+    id: "text-analytics",
+    title: "NLP & text analytics",
+    projects: [
+      {
+        id: "esg",
+        title: "Decoding ESG",
+        type: "Corporate disclosure analysis",
+
+        short:
+          "Measuring linguistic clarity and greenwashing risk in corporate disclosures.",
+
+        description:
+          "An NLP investigation of Apple and Tesla SEC filings " +
+          "using Guided LDA, concreteness scoring and a " +
+          "Greenwashing Risk Index. The analysis examines ESG " +
+          "emphasis and linguistic clarity without treating " +
+          "the resulting indicators as proof of greenwashing.",
+
+        methods: [
+          "Guided LDA",
+          "Concreteness scoring",
+          "SEC filings",
+          "Text analytics"
+        ],
+
+        repo: github +
+          "Decoding-ESG-Measuring-Clarity-and-Greenwashing-in-Corporate-Disclosures"
+      },
+
+      {
+        id: "ats",
+        title: "Applicant Tracking System",
+        type: "Document processing",
+
+        short:
+          "Comparing résumés and job descriptions through NLP.",
+
+        description:
+          "An applicant screening and job-description matching " +
+          "system using document ingestion, keyword extraction " +
+          "and text similarity scoring within a Streamlit interface.",
+
+        methods: [
+          "Python",
+          "NLP",
+          "Document parsing",
+          "Streamlit"
+        ],
+
+        repo:
+          "https://github.com/jayesh15/applicant-tracking-system-nlp"
+      }
+    ]
+  },
+
+  {
+    id: "visualisation",
+    title: "Analytics & visualisation",
+    projects: [
+      {
+        id: "stellar",
+        title: "HYG Stellar Viz",
+        type: "Astronomical visualisation",
+
+        short:
+          "Exploring the spatial distribution of stars.",
+
+        description:
+          "An exploration of the HYG Star Database through " +
+          "celestial projections and density mapping. The " +
+          "visualisations examine stellar distribution and " +
+          "large-scale patterns across the sky.",
+
+        methods: [
+          "Python",
+          "Astronomical data",
+          "Density estimation",
+          "Visualisation"
+        ],
+
+        repo: github + "hyg-stellar-viz"
+      },
+
+      {
+        id: "tableau",
+        title: "Python & Tableau",
+        type: "Exploratory analytics",
+
+        short:
+          "Examining content performance, sentiment and audience engagement.",
+
+        description:
+          "An analytics project combining Python preprocessing " +
+          "with Tableau dashboards to examine article sentiment, " +
+          "engagement patterns and content performance.",
+
+        methods: [
+          "Python",
+          "Tableau",
+          "Sentiment analysis",
+          "Data visualisation"
+        ],
+
+        repo: github + "Python-And-Tableau"
+      }
+    ]
   }
-  grid.appendChild(frag);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>grid.classList.add('loaded')));
-})();
+];
 
-const io=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
-},{threshold:0.06,rootMargin:'0px 0px -32px 0px'});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+/* Shared illustration primitives */
 
-const secs=document.querySelectorAll('section[id]');
-const links=document.querySelectorAll('.nav-links a');
-const navIO=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      links.forEach(l=>l.style.color='');
-      const l=document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
-      if(l)l.style.color='var(--text)';
+const ink = "#263477";
+const iris = "#8071c4";
+const lavender = "#b4a9de";
+const paper = "#f8f7f0";
+const canvas = "#e5e0f5";
+const blue = "#a1b5cb";
+
+const repeat = (count, fn) =>
+  Array.from({ length: count }, (_, i) => fn(i)).join("");
+
+function rect(x, y, width, height, fill, extra = "") {
+  return `<rect x="${x}" y="${y}"
+                width="${width}" height="${height}"
+                fill="${fill}" ${extra}/>`;
+}
+
+function circle(x, y, radius, fill, extra = "") {
+  return `<circle cx="${x}" cy="${y}" r="${radius}"
+                  fill="${fill}" ${extra}/>`;
+}
+
+function path(d, stroke = ink, width = 1, extra = "") {
+  return `<path d="${d}" fill="none"
+                stroke="${stroke}" stroke-width="${width}"
+                stroke-linecap="round"
+                stroke-linejoin="round" ${extra}/>`;
+}
+
+function label(x, y, text, size = 10, extra = "") {
+  return `<text x="${x}" y="${y}" font-size="${size}"
+                fill="${ink}" text-anchor="middle"
+                ${extra}>${text}</text>`;
+}
+
+function illustration(content, description) {
+  return `
+    <svg class="cover-art"
+         viewBox="0 0 240 180"
+         role="img"
+         aria-label="${description}">
+      <title>${description}</title>
+      ${content}
+    </svg>
+  `;
+}
+
+/* 01. Attention Ablation Reliability */
+
+function ablationArt() {
+  const matrices = repeat(2, m =>
+    repeat(8, i =>
+      repeat(8, j => {
+        const opacity = m === 1 && i === 4 && j === 4
+          ? 0
+          : .15 + Math.pow(
+              Math.abs(Math.sin(i * 17 + j * 31)), 4
+            ) * .8;
+
+        return rect(
+          15 + m * 130 + j * 10,
+          38 + i * 10,
+          8,
+          8,
+          ink,
+          `opacity="${opacity}"`
+        );
+      })
+    )
+  );
+
+  return illustration(`
+    ${matrices}
+
+    ${rect(
+      184, 77, 10, 10, "none",
+      `stroke="${ink}" stroke-dasharray="2 2"`
+    )}
+
+    ${path("M104 77H134M128 72L134 77L128 82")}
+
+    ${label(54, 139, "Baseline")}
+    ${label(184, 139, "Intervention")}
+  `, "Conceptual comparison of baseline and intervened attention heads");
+}
+
+/* 02. LLM Audit Bench */
+
+function auditArt() {
+  const axes = [
+    "Transparency",
+    "Fairness",
+    "Robustness",
+    "Privacy",
+    "Explainability"
+  ];
+
+  const polygons = [20, 40, 60].map(radius => {
+    const points = Array.from({ length: 5 }, (_, i) => {
+      const angle = i * Math.PI * 2 / 5;
+
+      return `${120 + radius * Math.sin(angle)},` +
+             `${85 - radius * Math.cos(angle)}`;
+    }).join(" ");
+
+    return `<polygon points="${points}"
+                     fill="none" stroke="${iris}"
+                     stroke-width=".7"/>`;
+  }).join("");
+
+  const spokes = axes.map((name, i) => {
+    const angle = i * Math.PI * 2 / 5;
+    const x = 120 + 60 * Math.sin(angle);
+    const y = 85 - 60 * Math.cos(angle);
+
+    return `
+      ${path(`M120 85L${x} ${y}`, iris, .7)}
+      ${circle(x, y, 3, ink)}
+
+      ${label(
+        120 + 75 * Math.sin(angle),
+        89 - 75 * Math.cos(angle),
+        name,
+        8
+      )}
+    `;
+  }).join("");
+
+  return illustration(`
+    ${polygons}
+    ${spokes}
+    ${circle(120, 85, 13, ink)}
+
+    <text x="120" y="88" text-anchor="middle"
+          font-size="8" fill="#ffffff">LLM</text>
+  `, "Five conceptual dimensions of language model evaluation");
+}
+
+/* 03. RAG From Scratch */
+
+function ragArt() {
+  const selected = [8, 9, 15, 21];
+
+  const chunks = repeat(36, i =>
+    rect(
+      32 + (i % 6) * 30,
+      20 + Math.floor(i / 6) * 23,
+      23,
+      16,
+      selected.includes(i) ? ink : lavender,
+      `rx="2" opacity="${selected.includes(i) ? 1 : .4}"`
+    )
+  );
+
+  return illustration(`
+    ${chunks}
+
+    ${circle(
+      128, 72, 44, "none",
+      `stroke="${ink}" stroke-width="1.5"`
+    )}
+
+    ${path("M159 103L188 132", ink, 5)}
+
+    ${label(120, 169, "Relevant context")}
+  `, "Conceptual selection of relevant document chunks");
+}
+
+/* 04. Deep Fractals */
+
+function fractalArt() {
+  const columns = 108;
+  const rows = 76;
+  const iterations = 60;
+
+  let pixels = "";
+
+  for (let i = 0; i < rows; i++) {
+    for (let j = 0; j < columns; j++) {
+      const x = j / columns * 3.1 - 2.1;
+      const y = i / rows * 2.2 - 1.1;
+
+      let a = 0;
+      let b = 0;
+      let n = 0;
+
+      while (a * a + b * b < 4 && n < iterations) {
+        const next = a * a - b * b + x;
+
+        b = 2 * a * b + y;
+        a = next;
+        n++;
+      }
+
+      if (n === iterations) {
+        pixels += rect(
+          12 + j * 2,
+          8 + i * 2,
+          2.05,
+          2.05,
+          ink
+        );
+      }
+    }
+  }
+
+  return illustration(`
+    ${pixels}
+
+    ${path(
+      "M12 84H228M158 8V160",
+      iris, .5,
+      'stroke-dasharray="3 3"'
+    )}
+
+    ${label(120, 175, "Mandelbrot set", 9)}
+  `, "Computed Mandelbrot illustration representing complex-plane mathematics");
+}
+
+/* 05. XAI Credit Risk */
+
+function creditArt() {
+  const values = [42, 65, 28, 47, 19, 32];
+
+  const bars = values.map((value, i) =>
+    rect(
+      i % 2 === 0 ? 120 : 120 - value,
+      28 + i * 19,
+      value,
+      12,
+      i % 2 === 0 ? ink : iris
+    )
+  ).join("");
+
+  return illustration(`
+    ${path("M120 24V145")}
+    ${bars}
+
+    ${label(65, 164, "Decrease")}
+    ${label(175, 164, "Increase")}
+  `, "Illustrative positive and negative feature contributions");
+}
+
+/* 06. Tennis Elo Model */
+
+function tennisArt() {
+  return illustration(`
+    ${rect(
+      32, 22, 176, 136, "none",
+      `rx="2" stroke="${iris}"`
+    )}
+
+    ${path(
+      "M120 22V158M32 48H208M32 132H208" +
+      "M76 48V132M164 48V132M76 90H164",
+      iris
+    )}
+
+    ${path(
+      "M46 135Q98 15 190 44",
+      ink, 2,
+      'stroke-dasharray="4 4"'
+    )}
+
+    ${circle(46, 135, 6, ink)}
+    ${circle(190, 44, 6, ink)}
+
+    ${circle(
+      118, 52, 5, lavender,
+      `stroke="${ink}"`
+    )}
+  `, "Stylised tennis court and ball trajectory");
+}
+
+/* 07. UNO RL Bot */
+
+function unoArt() {
+  const cards = [
+    { x: 51, angle: -20, color: blue, number: "7" },
+    { x: 86, angle: 0, color: iris, number: "4" },
+    { x: 121, angle: 20, color: ink, number: "2" }
+  ];
+
+  const artwork = cards.map(card => `
+    <g transform="rotate(${card.angle} ${card.x + 34} 83)">
+
+      ${rect(
+        card.x, 32, 68, 102, card.color,
+        `rx="7" stroke="${paper}" stroke-width="3"`
+      )}
+
+      <ellipse cx="${card.x + 34}" cy="83"
+               rx="24" ry="36"
+               transform="rotate(28 ${card.x + 34} 83)"
+               fill="${paper}"/>
+
+      <text x="${card.x + 34}" y="96"
+            text-anchor="middle" font-size="36"
+            font-weight="bold" fill="${card.color}">
+        ${card.number}
+      </text>
+
+      <text x="${card.x + 8}" y="48"
+            font-size="11" fill="#ffffff">
+        ${card.number}
+      </text>
+
+    </g>
+  `).join("");
+
+  return illustration(`
+    ${artwork}
+
+    ${label(
+      120, 164, "UNO", 12,
+      'font-weight="bold" letter-spacing="2"'
+    )}
+  `, "Three stylised UNO playing cards");
+}
+
+/* 08. Decoding ESG */
+
+function esgArt() {
+  const documentLines = repeat(7, i =>
+    path(
+      `M25 ${59 + i * 8}h${i % 3 === 0 ? 25 : 32}`,
+      iris, 2
+    )
+  );
+
+  const topics = ["E", "S", "G"].map((topic, i) => {
+    const y = 37 + i * 40;
+
+    return `
+      ${path(`M66 77L94 ${y}`, iris)}
+      ${circle(110, y, 15, i === 2 ? ink : lavender)}
+
+      <text x="110" y="${y + 4}"
+            text-anchor="middle" font-size="13"
+            fill="${i === 2 ? "#ffffff" : ink}">
+        ${topic}
+      </text>
+
+      ${path(`M125 ${y}L155 77`, iris)}
+    `;
+  }).join("");
+
+  return illustration(`
+    ${rect(17, 31, 49, 92, paper, `stroke="${ink}"`)}
+
+    ${label(41, 48, "10-K", 11, 'font-weight="bold"')}
+
+    ${documentLines}
+    ${topics}
+
+    ${rect(156, 49, 68, 56, ink, 'rx="3"')}
+
+    <text x="190" y="75" font-size="19"
+          text-anchor="middle" fill="#ffffff">GRI</text>
+
+    <text x="190" y="90" font-size="8"
+          text-anchor="middle" fill="${canvas}">
+      Risk index
+    </text>
+
+    ${label(41, 143, "SEC filings", 9)}
+    ${label(110, 143, "Guided LDA", 9)}
+    ${label(190, 143, "ESG emphasis", 9)}
+    ${label(190, 160, "Linguistic clarity", 9)}
+  `, "Conceptual ESG disclosure analysis workflow");
+}
+
+/* 09. Applicant Tracking System */
+
+function atsArt() {
+  const documents = repeat(2, m => `
+    ${rect(
+      22 + m * 141, 34, 55, 90, paper,
+      `rx="2" stroke="${ink}"`
+    )}
+
+    ${repeat(7, i =>
+      rect(
+        30 + m * 141,
+        45 + i * 10,
+        i % 2 === 0 ? 38 : 29,
+        3,
+        iris
+      )
+    )}
+  `);
+
+  return illustration(`
+    ${documents}
+
+    ${path("M77 79H96M144 79H163")}
+
+    ${circle(120, 79, 24, lavender, `stroke="${ink}"`)}
+
+    ${path("M109 79L117 87L132 71", ink, 2)}
+
+    ${label(49, 145, "Résumé")}
+    ${label(190, 145, "Job description")}
+    ${label(120, 118, "Similarity")}
+  `, "Conceptual document similarity comparison");
+}
+
+/* 10. HYG Stellar Viz */
+
+function stellarArt() {
+  const stars = repeat(1300, i => {
+    if (Math.abs(Math.sin(i * 17)) <= .12) {
+      return "";
+    }
+
+    const radius = Math.sqrt((i + .5) / 1300);
+    const angle = i * 2.39996;
+
+    const x =
+      120 + Math.sin(angle) * radius * 103;
+
+    const y =
+      90 +
+      Math.sin(angle) * radius * 38 +
+      Math.cos(angle) * radius * 24 +
+      Math.sin(i * 13) * 12;
+
+    return circle(
+      x,
+      y,
+      i % 47 === 0 ? 1.7 : .45,
+      i % 3 === 0 ? iris : ink,
+      `opacity="${.2 + Math.abs(Math.sin(i * 11)) * .65}"`
+    );
+  });
+
+  return illustration(`
+    ${stars}
+
+    <ellipse cx="120" cy="90" rx="108" ry="48"
+             transform="rotate(22 120 90)"
+             fill="none" stroke="${iris}"
+             stroke-width=".6"/>
+
+    <ellipse cx="120" cy="90" rx="108" ry="48"
+             transform="rotate(-22 120 90)"
+             fill="none" stroke="${iris}"
+             stroke-width=".6"/>
+
+    ${path(
+      "M12 90H228M120 18V162",
+      iris, .5,
+      'stroke-dasharray="3 4"'
+    )}
+
+    ${circle(
+      120, 90, 4, ink,
+      `stroke="${canvas}" stroke-width="1.5"`
+    )}
+  `, "Illustrative spatial stellar distribution, not measured star coordinates");
+}
+
+/* 11. Python & Tableau */
+
+function tableauArt() {
+  const lengths = [73, 51, 60, 35, 26];
+  const heights = [22, 32, 18, 38, 28];
+
+  const horizontal = repeat(2, m =>
+    repeat(5, i =>
+      rect(
+        30 + m * 102,
+        46 + i * 9,
+        lengths[(i + m) % 5],
+        5,
+        m === 0 ? ink : iris,
+        'opacity=".8"'
+      )
+    )
+  );
+
+  const vertical = repeat(5, i =>
+    rect(
+      32 + i * 16,
+      149 - heights[i],
+      10,
+      heights[i],
+      blue
+    )
+  );
+
+  return illustration(`
+    ${rect(
+      18, 17, 204, 146, paper,
+      `rx="3" stroke="${ink}"`
+    )}
+
+    ${path("M18 35H222M120 35V163M18 99H222", lavender)}
+
+    <text x="28" y="29" font-size="9"
+          fill="${ink}" font-weight="bold">
+      Content &amp; engagement
+    </text>
+
+    ${horizontal}
+    ${vertical}
+
+    ${path(
+      "M132 145L149 128L165 135L181 115L208 122",
+      ink, 1.8
+    )}
+  `, "Illustrative content and engagement analytics dashboard");
+}
+
+/* Cache the illustrations */
+
+const artwork = {
+  ablation: ablationArt(),
+  audit: auditArt(),
+  rag: ragArt(),
+  fractals: fractalArt(),
+  credit: creditArt(),
+  tennis: tennisArt(),
+  uno: unoArt(),
+  esg: esgArt(),
+  ats: atsArt(),
+  stellar: stellarArt(),
+  tableau: tableauArt()
+};
+
+/* Project rendering */
+
+const collection = document.getElementById("collection");
+
+const projectIndex = new Map(
+  categories.flatMap(category =>
+    category.projects.map(project => [
+      project.id,
+      { ...project, category: category.title }
+    ])
+  )
+);
+
+function coverMarkup(project, detail = false) {
+  return `
+    <div class="cover ${detail ? "dialog-cover" : ""}">
+      ${artwork[project.id]}
+    </div>
+  `;
+}
+
+function projectMarkup(project) {
+  return `
+    <article class="project">
+      <button class="project-button"
+              type="button"
+              data-project="${project.id}"
+              aria-label="Explore ${project.title}">
+
+        ${coverMarkup(project)}
+
+        <div class="project-info">
+          <div class="project-type">
+            ${project.type}
+          </div>
+
+          <div class="project-title-row">
+            <h3 class="project-title">
+              ${project.title}
+            </h3>
+
+            <span class="project-arrow" aria-hidden="true">
+              ${icons.external}
+            </span>
+          </div>
+
+          <p class="project-description">
+            ${project.short}
+          </p>
+        </div>
+
+      </button>
+    </article>
+  `;
+}
+
+function categoryMarkup(category) {
+  return `
+    <section class="category" id="${category.id}">
+
+      <div class="category-header">
+        <h2>${category.title}</h2>
+
+        <div class="gallery-controls">
+          <button class="icon-button gallery-prev"
+                  type="button"
+                  aria-label="Previous projects">
+            ${icons.left}
+          </button>
+
+          <button class="icon-button gallery-next"
+                  type="button"
+                  aria-label="Next projects">
+            ${icons.right}
+          </button>
+        </div>
+      </div>
+
+      <div class="gallery"
+           tabindex="0"
+           role="region"
+           aria-label="${category.title} project gallery">
+
+        ${category.projects.map(projectMarkup).join("")}
+
+      </div>
+
+      <div class="gallery-progress" aria-hidden="true">
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+      </div>
+
+    </section>
+  `;
+}
+
+collection.innerHTML = categories.map(categoryMarkup).join("");
+
+/* Touch, trackpad and keyboard galleries */
+
+document.querySelectorAll(".category").forEach(section => {
+  const gallery = section.querySelector(".gallery");
+  const previous = section.querySelector(".gallery-prev");
+  const next = section.querySelector(".gallery-next");
+  const controls = section.querySelector(".gallery-controls");
+  const progress = section.querySelector(".gallery-progress");
+  const fill = section.querySelector(".progress-fill");
+
+  function stepSize() {
+    const project = gallery.querySelector(".project");
+    const gap = parseFloat(
+      getComputedStyle(gallery).columnGap
+    ) || 0;
+
+    return project.getBoundingClientRect().width + gap;
+  }
+
+  function update() {
+    const max = gallery.scrollWidth - gallery.clientWidth;
+    const scrollable = max > 3;
+
+    controls.hidden = !scrollable;
+    progress.hidden = !scrollable;
+
+    previous.disabled = gallery.scrollLeft <= 3;
+    next.disabled = gallery.scrollLeft >= max - 3;
+
+    if (!scrollable) return;
+
+    const visibleRatio =
+      gallery.clientWidth / gallery.scrollWidth;
+
+    const scrollRatio = Math.max(
+      0,
+      Math.min(1, gallery.scrollLeft / max)
+    );
+
+    fill.style.width = `${visibleRatio * 100}%`;
+
+    fill.style.left =
+      `${scrollRatio * (1 - visibleRatio) * 100}%`;
+  }
+
+  function move(direction) {
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    gallery.scrollBy({
+      left: direction * stepSize(),
+      behavior: reduced ? "instant" : "smooth"
+    });
+  }
+
+  previous.addEventListener("click", () => move(-1));
+  next.addEventListener("click", () => move(1));
+
+  gallery.addEventListener(
+    "scroll",
+    update,
+    { passive: true }
+  );
+
+  gallery.addEventListener("keydown", event => {
+    if (event.target !== gallery) return;
+
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      move(1);
+    }
+
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      move(-1);
     }
   });
-},{rootMargin:'-30% 0px -60% 0px'});
-secs.forEach(s=>navIO.observe(s));
+
+  new ResizeObserver(update).observe(gallery);
+
+  update();
+});
+
+/* Expandable project details */
+
+const dialog = document.getElementById("project-dialog");
+const dialogContent = document.getElementById("dialog-content");
+const dialogCategory = document.getElementById("dialog-category");
+
+let previousFocus = null;
+
+function openProject(id) {
+  const project = projectIndex.get(id);
+
+  if (!project) return;
+
+  previousFocus = document.activeElement;
+  dialogCategory.textContent = project.type;
+
+  dialogContent.innerHTML = `
+    ${coverMarkup(project, true)}
+
+    <h2 class="dialog-title" id="dialog-title">
+      ${project.title}
+    </h2>
+
+    <p class="dialog-description">
+      ${project.description}
+    </p>
+
+    <div class="dialog-methods">
+      ${project.methods.map(method =>
+        `<span>${method}</span>`
+      ).join("")}
+    </div>
+
+    <div class="dialog-links">
+
+      ${project.report ? `
+        <a class="dialog-link"
+           href="${project.report}"
+           target="_blank"
+           rel="noopener noreferrer">
+          Read research report
+          <span class="project-arrow">${icons.external}</span>
+        </a>
+      ` : ""}
+
+      <a class="dialog-link"
+         href="${project.repo}"
+         target="_blank"
+         rel="noopener noreferrer">
+        View source code
+        <span class="project-arrow">${icons.external}</span>
+      </a>
+
+    </div>
+  `;
+
+  dialog.showModal();
+  dialog.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+}
+
+collection.addEventListener("click", event => {
+  const button = event.target.closest("[data-project]");
+
+  if (button) {
+    openProject(button.dataset.project);
+  }
+});
+
+document.getElementById("dialog-close")
+  .addEventListener("click", () => dialog.close());
+
+dialog.addEventListener("click", event => {
+  if (event.target !== dialog) return;
+
+  const bounds = dialog.getBoundingClientRect();
+
+  const outside =
+    event.clientX < bounds.left ||
+    event.clientX > bounds.right ||
+    event.clientY < bounds.top ||
+    event.clientY > bounds.bottom;
+
+  if (outside) dialog.close();
+});
+
+dialog.addEventListener("close", () => {
+  document.body.style.overflow = "";
+
+  if (previousFocus) {
+    previousFocus.focus({ preventScroll: true });
+  }
+});
+
+/* Active category navigation */
+
+const categoryLinks =
+  document.querySelectorAll(".category-nav a");
+
+const categoryObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+
+    categoryLinks.forEach(link => {
+      link.classList.toggle(
+        "active",
+        link.getAttribute("href") === `#${entry.target.id}`
+      );
+    });
+  });
+}, {
+  rootMargin: "-15% 0px -60% 0px"
+});
+
+document.querySelectorAll(".category").forEach(section => {
+  categoryObserver.observe(section);
+});
 </script>
+
 </body>
 </html>
