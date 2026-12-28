@@ -1011,6 +1011,39 @@ footer { font-size: 14px; }
   #research { padding-top: 14px; }
 }
 
+/* Larger bonsai and stacked project cards on phones */
+.bonsai { width: 150px; }
+@media (max-width: 600px) {
+  .bonsai { width: 130px; }
+  #research .gallery { grid-template-columns: minmax(0, 1fr); }
+  #research .project:nth-child(n) { grid-column: 1; grid-row: auto; }
+}
+
+/* Aligned chevrons and a clearer open panel */
+.category-nav { margin-top: 14px; }
+.category-nav button { display: inline-flex; align-items: center; gap: 10px; }
+.category-nav button::after, .category-nav button[aria-pressed="true"]::after {
+  content: ''; width: 6px; height: 6px; margin: 0; border: solid currentColor;
+  border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg);
+}
+.category-nav button[aria-pressed="true"]::after { transform: translateY(1px) rotate(225deg); }
+.category:not(#research) { padding-top: 22px; }
+.category:not(#research) .category-header h2 { font-size: 20px; }
+/* Wind through the bonsai on click */
+.bonsai { overflow: visible; cursor: pointer; }
+.bonsai:focus:not(:focus-visible) { outline: none; }
+.bonsai:focus-visible { outline: 2px solid #8071c4; outline-offset: 4px; border-radius: 6px; }
+.bonsai .tree { transform-box: fill-box; transform-origin: 50% 100%; }
+.bonsai .petal, .bonsai .breeze { opacity: 0; }
+.bonsai .breeze { fill: none; stroke: #8071c4; stroke-width: 1.2; stroke-linecap: round; }
+.bonsai.windy .tree { animation: sway 3s ease-in-out; }
+.bonsai.windy .petal { animation: drift 2.4s ease-in; }
+.bonsai.windy .breeze { animation: gust 1.8s ease-out; }
+@keyframes sway { 20% { rotate: 9deg; } 40% { rotate: 2deg; } 58% { rotate: 7deg; } 78% { rotate: -2deg; } }
+@keyframes drift { 10% { opacity: 1; } 100% { opacity: 0; translate: 45px 38px; rotate: 40deg; } }
+@keyframes gust { 0% { opacity: 0; translate: -18px 0; } 40% { opacity: .8; } 100% { opacity: 0; translate: 28px 0; } }
+/* Project links for agents and screen readers, hidden from view */
+.agent-links { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>
 </head>
 
@@ -1513,7 +1546,7 @@ footer { font-size: 14px; }
       <circle cx="177.06339097770922" cy="66.45898033750315" r="3"
                   fill="#263477" />
 
-      <text x="191.3292387221365" y="65.82372542187895" font-size="8"
+      <text x="200.3" y="65.82372542187895" font-size="8"
                 fill="#263477" text-anchor="middle"
                 >Fairness</text>
     
@@ -1546,7 +1579,7 @@ footer { font-size: 14px; }
       <circle cx="62.93660902229078" cy="66.45898033750316" r="3"
                   fill="#263477" />
 
-      <text x="48.67076127786348" y="65.82372542187896" font-size="8"
+      <text x="31" y="65.82372542187896" font-size="8"
                 fill="#263477" text-anchor="middle"
                 >Explainability</text>
     
@@ -1600,7 +1633,7 @@ footer { font-size: 14px; }
 
     </section>
   
-    <div class="archive-heading"><h2>More of my work</h2><svg class="bonsai" viewBox="0 0 145 82" aria-hidden="true"><g transform="translate(16 0) scale(0.72)"><path d="M38 52C46 42 34 35 45 23M40 36L29 29M43 30L54 23" fill="none" stroke="#7A5C4F" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="45" cy="19" rx="19" ry="11" fill="#B4A9DE"/><ellipse cx="27" cy="28" rx="13" ry="8" fill="#B4A9DE"/><ellipse cx="56" cy="24" rx="12" ry="8" fill="#B4A9DE"/><circle cx="40" cy="17" r="1.5" fill="#F8F7F0"/><circle cx="51" cy="21" r="1.5" fill="#F8F7F0"/><circle cx="24" cy="27" r="1.5" fill="#F8F7F0"/><circle cx="30" cy="30" r="1.5" fill="#F8F7F0"/><path d="M22 50H58Q58 66 40 66T22 50Z" fill="#263477"/></g><g transform="translate(61 0) scale(0.72)"><path d="M38 52C46 42 34 35 45 23M40 36L29 29M43 30L54 23" fill="none" stroke="#7A5C4F" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="45" cy="19" rx="19" ry="11" fill="#8FA3E0"/><ellipse cx="27" cy="28" rx="13" ry="8" fill="#8FA3E0"/><ellipse cx="56" cy="24" rx="12" ry="8" fill="#8FA3E0"/><circle cx="40" cy="17" r="1.5" fill="#F8F7F0"/><circle cx="51" cy="21" r="1.5" fill="#F8F7F0"/><circle cx="24" cy="27" r="1.5" fill="#F8F7F0"/><circle cx="30" cy="30" r="1.5" fill="#F8F7F0"/><path d="M16 52H64L58 64H22Z" fill="#8071C4"/></g><g transform="translate(22 19) scale(0.9)"><path d="M38 52C46 42 34 35 45 23M40 36L29 29M43 30L54 23" fill="none" stroke="#7A5C4F" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="45" cy="19" rx="19" ry="11" fill="#5F8A70"/><ellipse cx="27" cy="28" rx="13" ry="8" fill="#5F8A70"/><ellipse cx="56" cy="24" rx="12" ry="8" fill="#5F8A70"/><circle cx="40" cy="17" r="1.5" fill="#F8F7F0"/><circle cx="51" cy="21" r="1.5" fill="#F8F7F0"/><circle cx="24" cy="27" r="1.5" fill="#F8F7F0"/><circle cx="30" cy="30" r="1.5" fill="#F8F7F0"/><path d="M22 50H58Q58 66 40 66T22 50Z" fill="#263477"/></g><g transform="translate(65 21) scale(0.9)"><path d="M38 52C46 42 34 35 45 23M40 36L29 29M43 30L54 23" fill="none" stroke="#7A5C4F" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="45" cy="19" rx="19" ry="11" fill="#D99BB4"/><ellipse cx="27" cy="28" rx="13" ry="8" fill="#D99BB4"/><ellipse cx="56" cy="24" rx="12" ry="8" fill="#D99BB4"/><circle cx="40" cy="17" r="1.5" fill="#F8F7F0"/><circle cx="51" cy="21" r="1.5" fill="#F8F7F0"/><circle cx="24" cy="27" r="1.5" fill="#F8F7F0"/><circle cx="30" cy="30" r="1.5" fill="#F8F7F0"/><path d="M16 52H64L58 64H22Z" fill="#8071C4"/></g></svg></div><nav class="category-nav" aria-label="Project categories"><button type="button" data-category="llms-nlp" aria-pressed="false" aria-controls="llms-nlp">LLMs &amp; NLP</button><button type="button" data-category="applied-ml" aria-pressed="false" aria-controls="applied-ml">Applied ML</button><button type="button" data-category="collaborative" aria-pressed="false" aria-controls="collaborative">Collaborative Work</button><button type="button" data-category="explorations" aria-pressed="false" aria-controls="explorations">Explorations</button></nav><section class="category" id="llms-nlp">
+    <div class="archive-heading"><h2>More of my work</h2><svg class="bonsai" viewBox="0 0 145 82" role="button" tabindex="0" aria-label="Send a breeze through the bonsai"><g transform="translate(16 0) scale(0.72)"><g class="tree"><path d="M38 52C46 42 34 35 45 23M40 36L29 29M43 30L54 23" fill="none" stroke="#7A5C4F" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="45" cy="19" rx="19" ry="11" fill="#B4A9DE"/><ellipse cx="27" cy="28" rx="13" ry="8" fill="#B4A9DE"/><ellipse cx="56" cy="24" rx="12" ry="8" fill="#B4A9DE"/><circle cx="40" cy="17" r="1.5" fill="#F8F7F0"/><circle cx="51" cy="21" r="1.5" fill="#F8F7F0"/><circle cx="24" cy="27" r="1.5" fill="#F8F7F0"/><circle cx="30" cy="30" r="1.5" fill="#F8F7F0"/></g><path d="M22 50H58Q58 66 40 66T22 50Z" fill="#263477"/></g><g transform="translate(61 0) scale(0.72)"><g class="tree"><path d="M38 52C46 42 34 35 45 23M40 36L29 29M43 30L54 23" fill="none" stroke="#7A5C4F" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="45" cy="19" rx="19" ry="11" fill="#8FA3E0"/><ellipse cx="27" cy="28" rx="13" ry="8" fill="#8FA3E0"/><ellipse cx="56" cy="24" rx="12" ry="8" fill="#8FA3E0"/><circle cx="40" cy="17" r="1.5" fill="#F8F7F0"/><circle cx="51" cy="21" r="1.5" fill="#F8F7F0"/><circle cx="24" cy="27" r="1.5" fill="#F8F7F0"/><circle cx="30" cy="30" r="1.5" fill="#F8F7F0"/></g><path d="M16 52H64L58 64H22Z" fill="#8071C4"/></g><g transform="translate(22 19) scale(0.9)"><g class="tree"><path d="M38 52C46 42 34 35 45 23M40 36L29 29M43 30L54 23" fill="none" stroke="#7A5C4F" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="45" cy="19" rx="19" ry="11" fill="#5F8A70"/><ellipse cx="27" cy="28" rx="13" ry="8" fill="#5F8A70"/><ellipse cx="56" cy="24" rx="12" ry="8" fill="#5F8A70"/><circle cx="40" cy="17" r="1.5" fill="#F8F7F0"/><circle cx="51" cy="21" r="1.5" fill="#F8F7F0"/><circle cx="24" cy="27" r="1.5" fill="#F8F7F0"/><circle cx="30" cy="30" r="1.5" fill="#F8F7F0"/></g><path d="M22 50H58Q58 66 40 66T22 50Z" fill="#263477"/></g><g transform="translate(65 21) scale(0.9)"><g class="tree"><path d="M38 52C46 42 34 35 45 23M40 36L29 29M43 30L54 23" fill="none" stroke="#7A5C4F" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="45" cy="19" rx="19" ry="11" fill="#D99BB4"/><ellipse cx="27" cy="28" rx="13" ry="8" fill="#D99BB4"/><ellipse cx="56" cy="24" rx="12" ry="8" fill="#D99BB4"/><circle cx="40" cy="17" r="1.5" fill="#F8F7F0"/><circle cx="51" cy="21" r="1.5" fill="#F8F7F0"/><circle cx="24" cy="27" r="1.5" fill="#F8F7F0"/><circle cx="30" cy="30" r="1.5" fill="#F8F7F0"/></g><path d="M16 52H64L58 64H22Z" fill="#8071C4"/></g><ellipse class="petal" cx="46" cy="14" rx="2.4" ry="1.5" fill="#B4A9DE" style="animation-delay:0.2s"/><ellipse class="petal" cx="90" cy="14" rx="2.4" ry="1.5" fill="#8FA3E0" style="animation-delay:0.5s"/><ellipse class="petal" cx="60" cy="36" rx="2.4" ry="1.5" fill="#5F8A70" style="animation-delay:0.35s"/><ellipse class="petal" cx="102" cy="38" rx="2.4" ry="1.5" fill="#D99BB4" style="animation-delay:0.1s"/><path class="breeze" d="M-4 14q10-5 20 0t18-2" style="animation-delay:0s"/><path class="breeze" d="M30 36q10-5 20 0t18-2" style="animation-delay:0.25s"/><path class="breeze" d="M70 8q10-5 20 0t18-2" style="animation-delay:0.5s"/></svg></div><nav class="category-nav" aria-label="Project categories"><button type="button" data-category="llms-nlp" aria-pressed="false" aria-controls="llms-nlp">LLMs &amp; NLP</button><button type="button" data-category="applied-ml" aria-pressed="false" aria-controls="applied-ml">Applied ML</button><button type="button" data-category="collaborative" aria-pressed="false" aria-controls="collaborative">Collaborative Work</button><button type="button" data-category="explorations" aria-pressed="false" aria-controls="explorations">Explorations</button></nav><section class="category" id="llms-nlp">
 
       <div class="category-header">
         <h2>LLMs & NLP</h2>
@@ -4090,6 +4123,23 @@ footer { font-size: 14px; }
   <div class="dialog-content" id="dialog-content"></div>
 </dialog>
 
+<nav class="agent-links" aria-label="Project links">
+<ul>
+<li><a tabindex="-1" href="https://github.com/Shravani018/escalation-probes">Escalation Probes code</a> <a tabindex="-1" href="https://shravani018.github.io/escalation-probes/">Escalation Probes report</a></li>
+<li><a tabindex="-1" href="https://github.com/Shravani018/attention-ablation-reliability">Attention Ablation Reliability code</a> <a tabindex="-1" href="https://shravani018.github.io/attention-ablation-reliability/">Attention Ablation Reliability report</a></li>
+<li><a tabindex="-1" href="https://github.com/Shravani018/llm-audit-bench">LLM Audit Bench code</a> <a tabindex="-1" href="https://shravani018.github.io/llm-audit-bench/">LLM Audit Bench report</a></li>
+<li><a tabindex="-1" href="https://github.com/Shravani018/rag-from-scratch">RAG From Scratch code</a></li>
+<li><a tabindex="-1" href="https://github.com/Shravani018/deepfractals">Deep Fractals code</a></li>
+<li><a tabindex="-1" href="https://github.com/Shravani018/xai-credit-risk-analysis">XAI Credit Risk Analysis code</a></li>
+<li><a tabindex="-1" href="https://github.com/Shravani018/tennis-elo-probabilistic-model">Tennis Elo Model code</a></li>
+<li><a tabindex="-1" href="https://github.com/Shravani018/uno_assignment5">UNO RL Bot code</a></li>
+<li><a tabindex="-1" href="https://github.com/Shravani018/Decoding-ESG-Measuring-Clarity-and-Greenwashing-in-Corporate-Disclosures">Decoding ESG code</a></li>
+<li><a tabindex="-1" href="https://github.com/Shravani018/hyg-stellar-viz">HYG Stellar Viz code</a></li>
+<li><a tabindex="-1" href="https://github.com/jayesh15/applicant-tracking-system-nlp">Applicant Tracking System code</a></li>
+<li><a tabindex="-1" href="https://github.com/Shravani018/Python-And-Tableau">Python &amp; Tableau code</a></li>
+<li><a tabindex="-1" href="https://github.com/Shravani018/llm-stress-tester">LLM Stress Tester code</a></li>
+</ul>
+</nav>
 <script>
 "use strict";
 
@@ -4676,7 +4726,7 @@ function auditArt() {
       ${circle(x, y, 3, ink)}
 
       ${label(
-        120 + 75 * Math.sin(angle),
+        120 + 75 * Math.sin(angle) - (name === "Explainability" ? 18 : name === "Fairness" ? -9 : 0),
         89 - 75 * Math.cos(angle),
         name,
         8
@@ -5387,6 +5437,23 @@ function selectCategory(selected) {
   window.dispatchEvent(new Event('resize'));
 }
 categoryButtons.forEach(button => button.addEventListener('click', () => selectCategory(button.getAttribute('aria-pressed') === 'true' ? '' : button.dataset.category)));
+categoryButtons.forEach(button => button.addEventListener('click', () => {
+  if (button.getAttribute('aria-pressed') === 'true') {
+    document.getElementById(button.dataset.category).scrollIntoView({ block: 'nearest' });
+  }
+}));
+const bonsai = document.querySelector('.bonsai');
+function blowWind() {
+  bonsai.classList.add('windy');
+  setTimeout(() => bonsai.classList.remove('windy'), 3200);
+}
+bonsai.addEventListener('click', blowWind);
+bonsai.addEventListener('keydown', event => {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    blowWind();
+  }
+});
 selectCategory('');
 const about = document.querySelector('.about');
 if ('IntersectionObserver' in window) {
